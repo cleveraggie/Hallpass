@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ClassPass</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div><p class="eyebrow">CLASSROOM PASS SYSTEM</p><h1>ClassPass</h1></div>
+        <div class="status"><span class="status-dot"></span><span id="connection-status">Demo mode</span></div>
+      </header>
+
+      <section id="teacher-view" class="view">
+        <nav class="tabs" aria-label="Teacher hub">
+          <button class="tab active" data-panel="live">Live board</button>
+          <button class="tab" data-panel="attendance">Attendance</button>
+          <button class="tab" data-panel="roster">Roster</button>
+          <button class="tab" data-panel="settings">Settings</button>
+        </nav>
+
+        <section id="live" class="panel active">
+          <div class="panel-heading"><div><h2>Live passes</h2><p>Manage students currently out and waiting.</p></div><button id="end-all" class="button danger">Return everyone</button></div>
+          <div id="pass-cards" class="pass-cards"></div>
+          <section class="card"><h3>Students out</h3><div id="active-list" class="activity-list empty">No students are currently out.</div></section>
+        </section>
+
+        <section id="attendance" class="panel">
+          <div class="panel-heading"><div><h2>Attendance</h2><p>Start each class with a quick check-in.</p></div><button id="mark-all-present" class="button secondary">Mark all present</button></div>
+          <div id="attendance-list" class="attendance-list"></div>
+        </section>
+
+        <section id="roster" class="panel">
+          <div class="panel-heading"><div><h2>Student roster</h2><p>Use first names on the kiosk. PINs are optional but recommended.</p></div><button id="download-csv" class="button secondary">Export CSV</button></div>
+          <div class="roster-grid">
+            <form id="paste-roster" class="card"><h3>Paste names</h3><p>One student per line. Add an optional PIN after a comma: <code>Avery, 4821</code></p><textarea id="roster-text" rows="10" placeholder="Avery, 4821&#10;Jordan, 9384&#10;Taylor"></textarea><button class="button" type="submit">Add students</button></form>
+            <section class="card"><h3>Import a spreadsheet</h3><p>Upload a CSV with a <code>first_name</code> column and an optional <code>pin</code> column.</p><label class="file-button" for="csv-file">Choose CSV</label><input id="csv-file" accept=".csv,text/csv" type="file" hidden /><p id="import-result" class="muted">No file selected.</p><hr /><h3>Current roster</h3><div id="roster-list" class="roster-list"></div></section>
+          </div>
+        </section>
+
+        <section id="settings" class="panel">
+          <div class="panel-heading"><div><h2>Pass settings</h2><p>Set capacity and availability for each destination.</p></div></div>
+          <div id="settings-list" class="settings-list"></div>
+          <section class="card"><h3>Hallway rule</h3><label class="field"><span>Maximum students out anywhere</span><input id="hall-limit" type="number" min="1" value="1" /></label><p class="muted">This prevents friends from being out at different destinations at the same time.</p></section>
+        </section>
+      </section>
+
+      <section id="kiosk-view" class="view kiosk-view" hidden>
+        <p class="eyebrow">STUDENT KIOSK</p><h2>Where are you going?</h2><p class="kiosk-note">Choose your name, then choose a destination. First names are shown only in the queue.</p>
+        <div id="kiosk-pass-buttons" class="kiosk-passes"></div>
+        <section class="card kiosk-card"><h3>Select your name</h3><div id="kiosk-students" class="student-buttons"></div></section>
+        <section class="card"><h3>Your active pass</h3><div id="kiosk-active" class="empty">Select your name to see or return your pass.</div></section>
+      </section>
+
+      <section id="display-view" class="view display-view" hidden>
+        <p class="eyebrow">LIVE BATHROOM QUEUE</p><h2 id="display-title">Bathroom</h2><div id="display-status" class="display-status"></div><div id="display-queue" class="display-queue"></div>
+      </section>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
