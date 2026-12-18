@@ -44,6 +44,7 @@
           <div class="panel-heading"><div><h2>Pass settings</h2><p>Set capacity and availability for each destination.</p></div></div>
           <div id="settings-list" class="settings-list"></div>
           <section class="card"><h3>Hallway rule</h3><label class="field"><span>Maximum students out anywhere</span><input id="hall-limit" type="number" min="1" value="1" /></label><p class="muted">This prevents friends from being out at different destinations at the same time.</p></section>
+          <section class="card schedule-card"><div class="section-heading"><div><h3>Daily school schedule</h3><p>Set your class blocks once, then choose which passes are available in each one.</p></div><label class="switch"><input id="schedule-enabled" type="checkbox" /><span>Use schedule</span></label></div><form id="add-block" class="add-block"><label><span>Block name</span><input id="block-name" required placeholder="1st period" /></label><label><span>Starts</span><input id="block-start" required type="time" /></label><label><span>Ends</span><input id="block-end" required type="time" /></label><button class="button" type="submit">Add block</button></form><div id="schedule-list" class="schedule-list"></div><div id="availability-matrix" class="availability-matrix"></div><p class="muted">When this schedule is on, passes are closed outside your listed blocks and follow this availability chart inside them. The manual availability setting still works as an emergency override.</p></section>
         </section>
       </section>
 
